@@ -3,7 +3,7 @@ Final Project for ENGR-E 510
 
 Project Plan - IoT environmental monitoring platform 
 - Simulated sensors - measures temp, light level, air quality, battery level 
-- Recieves sensor readings through an API - Ingestion API - Containerized service on Kubernetes
+- Recieves sensor readings through an API - Ingestion API - Containerized service on Kubernetes or other? 
 - Places readings into a queue
 - Processes with worker services
 - Stores current device state and alerts
