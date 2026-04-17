@@ -3,33 +3,13 @@ Final Project for ENGR-E 510
 
 Project Plan - IoT environmental monitoring platform 
 - Simulated sensors - measures temp, light level, air quality, battery level 
-- Recieves sensor readings through an API - Ingestion API - Containerized service on Kubernetes or other? 
-- Places readings into a queue
-- Processes with worker services
-- Stores current device state and alerts
-- saves raw historical data
-- shows everything on a dashboard
-
-Ingestion API - Containerized service on Kubernetes
-- Validate incoming sensor payloads
-- authenticate device
-- add metadata
-- send message to SQS
-- return success/failure
-
-Queue - Amazon SQS 
-
-Worker/processing service - Run multiple worker pods in Kubernetes 
-- Pull messages from sqs
-- compute averages
-- detect anomalies
-- compare readings to thresholds
-- generate alerts
-- update device state in Redis
-
-Dashboard/front end 
-- Device list
-- latest readings
-- alerts
-- charts for readings
-
+- MQTT Broker - recieve published sensor messages and distribute them to subscribers.
+- Processing - Backend service subscribes to MQTT topics, parse sensor readings, check for anomalies, then update Redis
+- Use Redis as the storage
+    1. Stores lastest reading per device, offline/online status, alerts, some readings calculations
+- Dashboard service - lightweight frontend that displays
+    1. Current device readings
+    2. last seen timestamp
+    3. alerts
+    4. Sensor status
+- Each service will run in its own container and Kubernetes manages these deployments, scaling, and communication. 
