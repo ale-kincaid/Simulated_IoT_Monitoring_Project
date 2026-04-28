@@ -1,6 +1,8 @@
 # ds-akincai-final-project
 Final Project for ENGR-E 510
 
+Still plan to do this just no enough time
+Will keep updated with any changes to the project
 Project Plan - IoT environmental monitoring platform 
 - Simulated sensors - measures temp, light level, air quality, battery level 
 - MQTT Broker - recieve published sensor messages and distribute them to subscribers.
