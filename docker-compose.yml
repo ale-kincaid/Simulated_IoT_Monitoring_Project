@@ -1,0 +1,24 @@
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    container_name: mqtt-broker
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  light-sensor: 
+    build: 
+      context: ./sim_sensors
+    container_name: light-sensor
+    depends_on:
+      - mqtt-broker
+    environment:
+      MQTT_BROKER: mqtt-broker
+      MQTT_PORT: 1883
+      DEVICE_ID: light_sensor_01
+      STATION_ID: station_01
+      SITE_ID: home
+      SENSOR_TYPE: light
+      PUBLISH_INTERVAL: 5
+
