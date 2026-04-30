@@ -41,3 +41,17 @@ services:
     ports: 
       - "6379:6379"
 
+  api: 
+    build: 
+      context: ./api
+    container_name: iot-api
+    depends_on:
+      - redis
+    ports:
+      - "5001:5000"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+  
+
+
