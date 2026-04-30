@@ -22,3 +22,22 @@ services:
       SENSOR_TYPE: light
       PUBLISH_INTERVAL: 5
 
+  ingestion-worker: 
+    build: 
+      context: ./ingestion-worker
+    container_name: ingestion-worker
+    depends_on: 
+      - mqtt-broker
+      - redis 
+    environment:
+      MQTT_BROKER: mqtt-broker
+      MQTT_PORT: 1883
+      MQTT_TOPIC: "iot/home/+/+/telemetry"
+      REDIS_HOST: redis 
+      REDIS_PORT: 6379
+  redis: 
+    image: redis:7
+    container_name: redis
+    ports: 
+      - "6379:6379"
+
