@@ -29,7 +29,7 @@ def generate_light_value():
         return round(random.uniform(0.1, 10.0), 2)
 
 
-def generate_batter_voltage(): 
+def generate_battery_voltage(): 
     # simulates battery voltage of a small sensor 
     return round(random.uniform(3.4, 4.2), 2) 
 
@@ -43,7 +43,7 @@ def build_payload():
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "value" : generate_light_value(), 
             "units" : "lux", 
-            "battery" : generate_batter_voltage(), 
+            "battery" : generate_battery_voltage(), 
             "status" : "ok" 
     }
     
