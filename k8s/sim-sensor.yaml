@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: light-sensor-sim
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: light-sensor-sim
+  template:
+    metadata:
+      labels:
+        app: light-sensor-sim
+    spec:
+      containers:
+        - name: sim-sensor
+          image: sim-sensor:latest
+          imagePullPolicy: Never
+          env:
+            - name: MQTT_BROKER
+              value: "mqtt-broker"
+
+            - name: MQTT_PORT
+              value: "1883"
+
+            - name: SITE_ID
+              value: "home"
+
+            - name: STATION_ID
+              value: "station_01"
+
+            - name: SENSOR_TYPE
+              value: "light"
+
+            - name: PUBLISH_INTERVAL
+              value: "2"
+
+            - name: DEVICE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
