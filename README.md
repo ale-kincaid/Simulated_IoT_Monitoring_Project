@@ -177,14 +177,6 @@ Use the Minikube Docker environment so images are built directly inside Minikube
 eval $(minikube docker-env)
 ```
 
-On PowerShell, use:
-
-```powershell
-minikube -p minikube docker-env --shell powershell | Invoke-Expression
-```
-
----
-
 ## Build Docker Images
 
 Build the simulated sensor image:
@@ -662,7 +654,7 @@ kubectl get pods -w
 
 ---
 
-## Common Troubleshooting
+## Common Troubleshooting and Problems I had 
 
 ### Dockerfile not found
 
@@ -746,33 +738,6 @@ or use this while debugging:
 ```text
 iot/#
 ```
-
----
-
-### Redis `WRONGTYPE` error
-
-If you run:
-
-```redis
-GET "sensor:<device_id>:history"
-```
-
-and see:
-
-```text
-WRONGTYPE Operation against a key holding the wrong kind of value
-```
-
-that means the history key is not a string. It is probably a Redis list.
-
-Use:
-
-```redis
-LRANGE "sensor:<device_id>:history" 0 -1
-```
-
-Use `GET` only for `:latest` keys.
-
 ---
 
 ### Old devices still appear in `/devices`
