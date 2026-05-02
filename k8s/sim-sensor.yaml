@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: light-sensor-sim
+  name: light-home-station-01
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: light-sensor-sim
+      app: light-home-station-01
   template:
     metadata:
       labels:
-        app: light-sensor-sim
+        app: light-home-station-01
     spec:
       containers:
         - name: sim-sensor
@@ -31,6 +31,133 @@ spec:
 
             - name: SENSOR_TYPE
               value: "light"
+
+            - name: PUBLISH_INTERVAL
+              value: "2"
+
+            - name: DEVICE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: light-outside-station-02
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: light-outside-station-02
+  template:
+    metadata:
+      labels:
+        app: light-outside-station-02
+    spec:
+      containers:
+        - name: sim-sensor
+          image: sim-sensor:latest
+          imagePullPolicy: Never
+          env:
+            - name: MQTT_BROKER
+              value: "mqtt-broker"
+
+            - name: MQTT_PORT
+              value: "1883"
+
+            - name: SITE_ID
+              value: "outside"
+
+            - name: STATION_ID
+              value: "station_02"
+
+            - name: SENSOR_TYPE
+              value: "light"
+
+            - name: PUBLISH_INTERVAL
+              value: "2"
+
+            - name: DEVICE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name 
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temp-home-station-02
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: temp-home-station-02
+  template:
+    metadata:
+      labels:
+        app: temp-home-station-02
+    spec:
+      containers:
+        - name: sim-sensor
+          image: sim-sensor:latest
+          imagePullPolicy: Never
+          env:
+            - name: MQTT_BROKER
+              value: "mqtt-broker"
+
+            - name: MQTT_PORT
+              value: "1883"
+
+            - name: SITE_ID
+              value: "home"
+
+            - name: STATION_ID
+              value: "station_02"
+
+            - name: SENSOR_TYPE
+              value: "temperature"
+
+            - name: PUBLISH_INTERVAL
+              value: "2"
+
+            - name: DEVICE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: humidity-outside-station-01
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: humidity-outside-station-01
+  template:
+    metadata:
+      labels:
+        app: humidity-outside-station-01
+    spec:
+      containers:
+        - name: sim-sensor
+          image: sim-sensor:latest
+          imagePullPolicy: Never
+          env:
+            - name: MQTT_BROKER
+              value: "mqtt-broker"
+
+            - name: MQTT_PORT
+              value: "1883"
+
+            - name: SITE_ID
+              value: "outside"
+
+            - name: STATION_ID
+              value: "station_01"
+
+            - name: SENSOR_TYPE
+              value: "humidity"
 
             - name: PUBLISH_INTERVAL
               value: "2"

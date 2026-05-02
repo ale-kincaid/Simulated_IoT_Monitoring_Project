@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ingestion-worker
+  name: ingestion-worker-home
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: ingestion-worker
+      app: ingestion-worker-home
   template:
     metadata:
       labels:
-        app: ingestion-worker
+        app: ingestion-worker-home
     spec:
       containers:
-        - name: ingestion-worker
+        - name: ingestion-worker-home
           image: ingestion-worker:latest
           imagePullPolicy: Never
           env:
@@ -25,7 +25,43 @@ spec:
               value: "1883"
 
             - name: MQTT_TOPIC
-              value: "iot/home/+/+/telemetry"
+              value: "iot/home/#"
+
+            - name: REDIS_HOST
+              value: "redis"
+
+            - name: REDIS_PORT
+              value: "6379"
+
+--- 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingestion-worker-outside
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ingestion-worker-outside
+  template:
+    metadata:
+      labels:
+        app: ingestion-worker-outside
+    spec:
+      containers:
+        - name: ingestion-worker-outside
+          image: ingestion-worker:latest
+          imagePullPolicy: Never
+          env:
+
+            - name: MQTT_BROKER
+              value: "mqtt-broker"
+
+            - name: MQTT_PORT
+              value: "1883"
+
+            - name: MQTT_TOPIC
+              value: "iot/outside/#"
 
             - name: REDIS_HOST
               value: "redis"

@@ -17,23 +17,34 @@ SENSOR_TYPE = os.getenv("SENSOR_TYPE", "light")
 PUBLISH_INTERVAL = int(os.getenv("PUBLISH_INTERVAL", "5"))
 TOPIC = f"iot/{SITE_ID}/{STATION_ID}/{DEVICE_ID}/telemetry"
 
-# Sensor simulation
-def generate_light_value(): 
+
+# choose sensor 
+def generate_sensor(sensor_type): 
     current_hour = datetime.now().hour
     
-    if 7 <= current_hour <= 19: 
-        # daytime light level in lux 
-        return round(random.uniform(100.0, 20000.0), 2)
+    if sensor_type == "light": 
+        if 7 <= current_hour <= 19: 
+            # daytime light level in lux 
+            return round(random.uniform(100.0, 20000.0), 2), "lux"
+        else: 
+            # nighttime light levels in lux 
+            return round(random.uniform(0.1, 10.0), 2), "lux"
+        
+    elif sensor_type == "temperature": 
+        return round(random.uniform(10.0, 30.0), 2), "c" 
+    
+    elif sensor_type == "humidity": 
+        return round(random.uniform(30.0, 50.0), 2), "%" 
+    
     else: 
-        # nighttime light levels in lux 
-        return round(random.uniform(0.1, 10.0), 2)
-
+        return round(random.uniform(0.0, 1.0), 2), "unknown" 
 
 def generate_battery_voltage(): 
     # simulates battery voltage of a small sensor 
     return round(random.uniform(3.4, 4.2), 2) 
 
 def build_payload(): 
+    value, unit = generate_sensor(SENSOR_TYPE)
     # buid json-compatible Python dictionary representing a sensor reading 
     return { 
             "device_id":  DEVICE_ID,
@@ -41,8 +52,8 @@ def build_payload():
             "site_id": SITE_ID, 
             "sensor_type": SENSOR_TYPE, 
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "value" : generate_light_value(), 
-            "units" : "lux", 
+            "value" : value,
+            "units" : unit, 
             "battery" : generate_battery_voltage(), 
             "status" : "ok" 
     }

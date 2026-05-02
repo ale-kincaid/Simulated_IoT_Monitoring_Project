@@ -61,5 +61,35 @@ def get_station_devices(station_id):
         "devices": devices
     })
     
+    
+@app.route("/summary")
+def get_summary(): 
+    devices = list(r.smembers("devices"))
+    summary = [] 
+    
+    for device_id in devices: 
+        latest_key = f"sensor:{device_id}:latest"
+        data = r.get(latest_key)
+        
+        if data is not None: 
+            reading = json.loads(data)
+            summary.append({
+                "device_id": reading.get("device_id"), 
+                "station_id": reading.get("station_id"),
+                "sensor_type": reading.get("sensor_type"),
+                "value": reading.get("value"),
+                "unit": reading.get("units"),
+                "timestamp": reading.get("timestamp"),
+                "status": reading.get("status"),
+                "battery": reading.get("battery")
+            })
+            
+    return jsonify({
+        "device_count": len(devices), 
+        "readings": summary
+    })
+        
+        
+    
 if __name__ == "__main__": 
     app.run(host="0.0.0.0", port=5000)
